@@ -1,0 +1,17 @@
+Data licences for the files served with this game
+
+OpenStreetMap
+  The data files world.json, street.json, road-mesh.json, coverage-evidence.json
+  and the data embedded in the JavaScript assets are derived in part from
+  OpenStreetMap. Map data (c) OpenStreetMap contributors.
+  These derived databases are made available under the Open Database License (ODbL) 1.0:
+  https://opendatacommons.org/licenses/odbl/1-0/
+  https://www.openstreetmap.org/copyright
+
+City of Toronto
+  massing.json and parts of the files above contain information licensed under
+  the Open Government Licence - Toronto:
+  https://open.toronto.ca/open-data-licence/
+
+This project is not affiliated with or endorsed by the University of Toronto
+or the City of Toronto.

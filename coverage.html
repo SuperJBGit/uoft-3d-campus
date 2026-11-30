@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Campus progress map · U of T 3D Campus Model</title>
+    <style>html,body{background:#9fb6cc;margin:0}canvas{display:block}</style>
+    <script type="module" crossorigin src="./assets/coverage-BpcSJLlP.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
+  </head>
+  <body>
+    <main id="atlas">
+      <header class="mast">
+        <div><div class="campus">University of Toronto · St. George</div><h1>Campus progress map</h1></div>
+        <a class="export" href="?render">Open render / export ↗</a>
+      </header>
+      <div class="workspace">
+        <section class="mapPane" aria-label="Campus map">
+          <svg id="map" tabindex="0" role="application" aria-label="Campus progress map. Select a feature, drag to pan, or use arrow keys and plus or minus to zoom."></svg>
+          <div class="mapControls"><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="fit">Fit campus</button></div>
+          <div class="mapFoot"><span id="scale"></span><span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a> contributors · Contains information licensed under the <a href="https://open.toronto.ca/open-data-licence/" target="_blank" rel="noopener">Open Government Licence – Toronto</a> · Not affiliated with the University of Toronto · <a href="./credits.html" target="_blank" rel="noopener">Credits</a></span></div>
+        </section>
+        <aside>
+          <form id="searchForm" role="search"><label for="search">Find a place or stretch</label><input type="search" id="search" placeholder="Building, street, façade or site" autocomplete="off"></form>
+          <div id="results"></div>
+          <section id="selection" aria-live="polite"><h2>Inspection</h2><p>Select a footprint, façade, road or site to inspect its evidence and remaining work.</p></section>
+          <section><h2>Coverage</h2><p id="totals">Loading campus data…</p><div id="legend"></div></section>
+          <section id="evidenceIndex"><h2>Recorded stretches</h2><div id="stretches"></div></section>
+          <p id="notice" role="status"></p>
+        </aside>
+      </div>
+    </main>
+  </body>
+</html>
