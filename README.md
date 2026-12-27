@@ -1,6 +1,6 @@
 # U of T 3D Campus Model
 
-Walk and drive around a hand-built 3D model of the University of Toronto St. George campus in your browser.
+Walk, bike and drive around a hand-built 3D model of the University of Toronto St. George campus in your browser.
 
 **Play:** https://superjbgit.github.io/uoft-3d-campus/
 

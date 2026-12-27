@@ -5,8 +5,9 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Campus progress map · U of T 3D Campus Model</title>
     <style>html,body{background:#9fb6cc;margin:0}canvas{display:block}</style>
-    <script type="module" crossorigin src="./assets/coverage-BpcSJLlP.js"></script>
+    <script type="module" crossorigin src="./assets/coverage-BocsOIKd.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-DclECHGd.js">
   </head>
   <body>
     <main id="atlas">
@@ -23,6 +24,12 @@
         <aside>
           <form id="searchForm" role="search"><label for="search">Find a place or stretch</label><input type="search" id="search" placeholder="Building, street, façade or site" autocomplete="off"></form>
           <div id="results"></div>
+          <section id="improvements" aria-labelledby="streetHead">
+            <h2 id="streetHead">Improved streetscapes</h2>
+            <div id="streetFilters" role="group" aria-label="Focus the map on a streetscape layer"></div>
+            <p>Coloured routes show work in the game. Field checks are still open. Solid blue marks checked road sections.</p>
+            <details id="streetList"><summary id="streetCount">Improved sections</summary><div id="upgradeList"></div></details>
+          </section>
           <section id="selection" aria-live="polite"><h2>Inspection</h2><p>Select a footprint, façade, road or site to inspect its evidence and remaining work.</p></section>
           <section><h2>Coverage</h2><p id="totals">Loading campus data…</p><div id="legend"></div></section>
           <section id="evidenceIndex"><h2>Recorded stretches</h2><div id="stretches"></div></section>

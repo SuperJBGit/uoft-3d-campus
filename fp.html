@@ -4,18 +4,29 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>U of T 3D Campus Model</title>
-    <style>html,body{background:#9fb6cc;height:100%;margin:0;font-family:system-ui,Segoe UI,sans-serif;overflow:hidden}canvas#view{width:100vw;height:100vh;display:block}.hud{color:#fff;text-shadow:0 1px 3px #000;pointer-events:none;position:fixed}#loc{font-size:17px;font-weight:700;bottom:236px;left:16px}#street{color:#dde3ec;font-size:14px;bottom:216px;left:16px}#mini{border:3px solid #0e1014;border-radius:6px;width:190px;height:190px;position:fixed;bottom:16px;left:16px}#speed{font-size:44px;font-weight:700;bottom:18px;right:70px}#unit{font-size:14px;bottom:28px;right:22px}#prompt{background:#000a;border-radius:4px;padding:6px 12px;font-size:16px;bottom:40px;left:50%;transform:translate(-50%)}#help{background:#0008;border-radius:4px;padding:8px 12px;font-size:13px;line-height:1.5;top:14px;left:16px}#attrib{text-align:right;background:#0006;max-width:60vw;padding:2px 5px;font-size:10px;bottom:4px;right:6px}#cross{background:#fffc;border-radius:50%;width:6px;height:6px;margin:-3px 0 0 -3px;top:50%;left:50%;box-shadow:0 0 2px #000}#start{color:#eee;z-index:10;background:#0e1014dd;justify-content:center;align-items:center;display:flex;position:fixed;inset:0}#start .card{background:#1d2027;border-radius:10px;max-width:460px;padding:24px 28px;line-height:1.5}#start h1{margin:0 0 8px;font-size:22px}#start input{box-sizing:border-box;color:#eee;background:#111;border:1px solid #444;border-radius:4px;width:100%;margin:10px 0;padding:8px}#start button{cursor:pointer;border:0;border-radius:5px;margin-right:8px;padding:9px 14px;font-weight:600}#go-google{color:#fff;background:#4c8bf5}#go-osm{color:#eee;background:#3a3f4a}#start small{color:#9aa}.progress-link{color:#b8e1fb;pointer-events:auto}#legal{pointer-events:auto;background:#0006;padding:2px 5px;font-size:10px;bottom:22px;right:6px}#legal a{color:#cfe8ff}#start .disclaimer{color:#9aa;margin-top:12px;font-size:12px}#start .disclaimer a{color:#b8e1fb}</style>
-    <script type="module" crossorigin src="./assets/fp-CJi0hzGt.js"></script>
+    <script>
+      document.documentElement.dataset.phase='loading';
+      addEventListener('error',event=>{
+        if(!(event.target instanceof HTMLScriptElement)||event.target.type!=='module')return;
+        const show=()=>{
+          document.documentElement.dataset.phase='failed';
+          document.getElementById('load-step').textContent='Could not load the campus launcher.';
+          document.getElementById('retry').onclick=()=>location.reload();
+        };
+        if(document.readyState==='loading')addEventListener('DOMContentLoaded',show,{once:true});else show();
+      },true);
+    </script>
+    <style>html,body{background:#9fb6cc;height:100%;margin:0;font-family:system-ui,Segoe UI,sans-serif;overflow:hidden}canvas#view{width:100vw;height:100vh;display:block}.hud{color:#fff;text-shadow:0 1px 3px #000;pointer-events:none;position:fixed}#loc{font-size:17px;font-weight:700;bottom:236px;left:16px}#street{color:#dde3ec;font-size:14px;bottom:216px;left:16px}#mini{border:3px solid #0e1014;border-radius:6px;width:190px;height:190px;position:fixed;bottom:16px;left:16px}#speed{font-size:44px;font-weight:700;bottom:18px;right:70px}#unit{font-size:14px;bottom:28px;right:22px}#prompt{background:#000a;border-radius:4px;padding:6px 12px;font-size:16px;bottom:40px;left:50%;transform:translate(-50%)}#help{background:#0008;border-radius:4px;padding:8px 12px;font-size:13px;line-height:1.5;top:14px;left:16px}#attrib{text-align:right;background:#0006;max-width:60vw;padding:2px 5px;font-size:10px;bottom:4px;right:6px}#cross{background:#fffc;border-radius:50%;width:6px;height:6px;margin:-3px 0 0 -3px;top:50%;left:50%;box-shadow:0 0 2px #000}.progress-link{color:#b8e1fb;pointer-events:auto}</style>
+    <script type="module" crossorigin src="./assets/fp-Cw8MoL9k.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
-    <link rel="modulepreload" crossorigin href="./assets/campusSidewalks.data-DGd4U0AO.js">
-    <link rel="modulepreload" crossorigin href="./assets/campusVisits-DzBbmM3f.js">
-    <link rel="modulepreload" crossorigin href="./assets/roads-C5etiZQP.js">
-    <link rel="modulepreload" crossorigin href="./assets/nearGround-DnY-40l2.js">
+    <link rel="modulepreload" crossorigin href="./assets/launchProgress-CauBPAVc.js">
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-DclECHGd.js">
+    <link rel="stylesheet" crossorigin href="./assets/fp-GcGWoXAe.css">
   </head>
   <body>
     <canvas id="view"></canvas>
     <div id="cross" class="hud"></div>
-    <div id="help" class="hud">Click to look around · WASD move / drive · E car in/out<br />Space handbrake · Shift sprint · C camera · M mute · R respawn · H hide<br />While driving, the mouse looks around the car · <a class="progress-link" href="./coverage.html" target="_blank" rel="noopener">Campus progress map</a></div>
+    <div id="help" class="hud">Click to look around · WASD walk / ride / drive · E use bike or car<br />S / Space brake · Shift sprint · C camera · M mute · R respawn · H hide<br />Mouse looks around while riding or driving · <a class="progress-link" href="./coverage.html" target="_blank" rel="noopener">Campus progress map</a></div>
     <div id="loc" class="hud"></div>
     <div id="street" class="hud"></div>
     <canvas id="mini" width="190" height="190"></canvas>
@@ -23,18 +34,33 @@
     <div id="unit" class="hud">km/h</div>
     <div id="prompt" class="hud"></div>
     <div id="attrib" class="hud"></div>
-    <div id="legal" class="hud">Not affiliated with the University of Toronto · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a> · <a href="https://open.toronto.ca/open-data-licence/" target="_blank" rel="noopener">OGL – Toronto</a> · <a href="./credits.html" target="_blank" rel="noopener">Credits</a></div>
-    <div id="start">
-      <div class="card">
+    <button id="game-settings" type="button">Settings</button>
+    <main id="start">
+      <section class="launch-card">
         <h1>U of T 3D Campus Model</h1>
-        <div>Walk and drive around the University of Toronto St. George campus. Buildings are modelled by hand from photographs; the rest of the city comes from the City of Toronto 3D Massing.</div>
-        <p><small>Click to look · WASD move or drive · E get in or out of a car · C camera · R respawn</small></p>
-        <input id="key" type="hidden" />
-        <button id="go-google" hidden>Play with real buildings</button>
-        <button id="go-osm">Play</button>
-        <p><a class="progress-link" href="./coverage.html" target="_blank" rel="noopener">Explore the campus progress map</a></p>
-        <div class="disclaimer">An independent student project, not affiliated with or endorsed by the University of Toronto or the City of Toronto. Map data <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a> contributors (ODbL). Contains information licensed under the <a href="https://open.toronto.ca/open-data-licence/" target="_blank" rel="noopener">Open Government Licence – Toronto</a>. <a href="./credits.html" target="_blank" rel="noopener">Full credits</a>.</div>
-      </div>
-    </div>
+        <div class="launch-actions">
+          <button class="primary" id="go-osm" type="button">Play campus</button>
+          <a href="./coverage.html">Progress map</a>
+          <button id="menu-settings" type="button">Settings</button>
+        </div>
+        <div id="loading" role="status" aria-live="polite">
+          <progress id="load-progress" value="0" max="9" aria-label="Campus loading progress"></progress>
+          <p id="load-step">Opening the campus…</p>
+          <button id="retry" type="button" class="primary">Try again</button>
+        </div>
+        <div style="margin-top:14px;font-size:12px;line-height:1.5">An independent student project, not affiliated with or endorsed by the University of Toronto or the City of Toronto. Map data <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a> contributors (ODbL). Contains information licensed under the <a href="https://open.toronto.ca/open-data-licence/" target="_blank" rel="noopener">Open Government Licence – Toronto</a>. <a href="./credits.html" target="_blank" rel="noopener">Full credits</a>.</div>
+      </section>
+    </main>
+    <dialog id="settings" aria-labelledby="settings-title">
+      <h2 id="settings-title">Settings</h2>
+      <label for="quality">Graphics quality</label>
+      <select id="quality"><option value="balanced">Balanced · adaptive resolution and shadows</option><option value="performance">Performance · lower resolution, no shadows</option></select>
+      <details id="advanced-mode" hidden><summary>Other ways to play</summary>
+        <label for="key">Google Map Tiles API key</label>
+        <input id="key" type="password" autocomplete="off" />
+        <button id="go-google" type="button">Play with Google tiles</button>
+      </details>
+      <div class="settings-actions"><button id="close-settings" type="button" class="primary">Done</button></div>
+    </dialog>
   </body>
 </html>
